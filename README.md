@@ -9,6 +9,7 @@ This extension allows you to embed external images in MediaWiki pages with addit
 - Add clickable links to images with optional new tab opening
 - Special handling for SVG images
 - Alt text support for accessibility
+- **Automatic trailing slash insertion** - fixes unclosed `<img>` tags automatically
 
 ## Installation
 
@@ -20,10 +21,13 @@ wfLoadExtension( 'ExternalImage' );
 
 ## Usage
 
-Basic usage:
+Basic usage (both forms work):
 ```
 <img src="https://example.com/image.jpg" />
+<img src="https://example.com/image.jpg">
 ```
+
+**Note**: The extension automatically adds the trailing slash if missing, so both formats are supported.
 
 Full example with all options:
 ```

@@ -8,6 +8,23 @@ class ExternalImage {
         $parser->setHook( 'img', [ __CLASS__, 'renderExtImg' ] );
     }
 
+    public static function onParserBeforeInternalParse( Parser $parser, &$text, $stripState ) {
+        // Fix unclosed <img> tags by adding trailing slash
+        // This regex matches <img> tags that are not self-closing and not properly closed
+        $text = preg_replace_callback(
+            '/<img\s+([^>]*?)\s*>(?!\s*<\/img>)/i',
+            function( $matches ) {
+                // Ensure there's no trailing slash already and no closing tag
+                $attributes = trim( $matches[1] );
+                if ( !preg_match( '/\/\s*$/', $attributes ) ) {
+                    return '<img ' . $attributes . ' />';
+                }
+                return $matches[0]; // Return original if already has slash
+            },
+            $text
+        );
+    }
+
     public static function renderExtImg( $input, array $args, Parser $parser, PPFrame $frame ) {
         // Allow fallback if src is embedded inside content (e.g., <img>https://url</img>)
         $input = trim( $input );
