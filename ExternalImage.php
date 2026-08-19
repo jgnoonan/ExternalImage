@@ -36,12 +36,17 @@ class ExternalImage {
             return '<span style="color:red;">' . wfMessage( 'externalimage-error-src' )->escaped() . '</span>';
         }
 
-        $src    = htmlspecialchars( $args['src'] );
-        $width  = isset( $args['width'] ) ? htmlspecialchars( $args['width'] ) : '';
-        $height = isset( $args['height'] ) ? htmlspecialchars( $args['height'] ) : '';
-        $alt    = isset( $args['alt'] ) ? htmlspecialchars( $args['alt'] ) : '';
-        $link   = isset( $args['href'] ) ? htmlspecialchars( $args['href'] ) : '';
-        $newtab = isset( $args['newtab'] ) && strtolower( $args['newtab'] ) === 'true';
+        $src     = htmlspecialchars( $args['src'] );
+        $width   = isset( $args['width'] ) ? htmlspecialchars( $args['width'] ) : '';
+        $height  = isset( $args['height'] ) ? htmlspecialchars( $args['height'] ) : '';
+        $alt     = isset( $args['alt'] ) ? htmlspecialchars( $args['alt'] ) : '';
+        $link    = isset( $args['href'] ) ? htmlspecialchars( $args['href'] ) : '';
+        $newtab  = isset( $args['newtab'] ) && strtolower( $args['newtab'] ) === 'true';
+        $caption = isset( $args['caption'] ) ? htmlspecialchars( $args['caption'] ) : '';
+        $align   = isset( $args['align'] ) ? strtolower( htmlspecialchars( $args['align'] ) ) : '';
+        if ( !in_array( $align, [ 'left', 'right', 'center', 'none' ], true ) ) {
+            $align = '';
+        }
 
         $style = '';
         $imgSize = null;
@@ -93,6 +98,24 @@ class ExternalImage {
             $target = $newtab ? " target=\"_blank\" rel=\"noopener noreferrer\"" : "";
             $imgTag = "<a href=\"{$link}\"{$target}>{$imgTag}</a>";
         }
+
+        // Caption: wrap in an inline-block figure so the caption hugs the
+        // image's actual rendered width (works for fixed and % widths alike).
+        if ( $caption !== '' ) {
+            $imgTag = "<div style=\"display:inline-block;text-align:center;\">{$imgTag}"
+                . "<div style=\"font-size:90%;color:#54595d;margin-top:0.3em;\">{$caption}</div></div>";
+        }
+
+        // Alignment: wraps whatever we have so far (plain image, linked
+        // image, or captioned figure).
+        if ( $align === 'left' ) {
+            $imgTag = "<div style=\"float:left;margin:0 1em 1em 0;\">{$imgTag}</div>";
+        } elseif ( $align === 'right' ) {
+            $imgTag = "<div style=\"float:right;margin:0 0 1em 1em;\">{$imgTag}</div>";
+        } elseif ( $align === 'center' ) {
+            $imgTag = "<div style=\"text-align:center;margin-bottom:1em;\">{$imgTag}</div>";
+        }
+        // 'none' or unset: no wrapper, unchanged existing behavior.
 
         return $imgTag;
     }
