@@ -10,6 +10,8 @@ This extension allows you to embed external images in MediaWiki pages with addit
 - Special handling for SVG images
 - Alt text support for accessibility
 - **Automatic trailing slash insertion** - fixes unclosed `<img>` tags automatically
+- Optional caption text displayed below the image
+- Optional alignment (`left`, `right`, `center`, or `none`)
 
 ## Installation
 
@@ -38,6 +40,8 @@ Full example with all options:
     alt="Description of the image"
     href="https://example.com"
     newtab="true"
+    align="right"
+    caption="Description shown below the image"
 />
 ```
 
@@ -49,6 +53,8 @@ Full example with all options:
 - `alt` (optional): Alternative text for accessibility
 - `href` (optional): URL to link the image to
 - `newtab` (optional): Set to "true" to open links in a new tab
+- `align` (optional): `left`, `right`, `center`, or `none` — floats or centers the image (and its caption, if set)
+- `caption` (optional): Text displayed below the image
 
 ## Requirements
 
